@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Himalayan Hoodie illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7dfd3"/>
+      <stop offset="1" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <path d="M165 130 C150 150 130 150 118 160 L80 220 L122 250 L136 222 L136 395 L264 395 L264 222 L278 250 L320 220 L282 160 C270 150 250 150 235 130 Z" fill="#4b5563"/>
+  <path d="M165 130 C170 165 230 165 235 130 C250 140 255 155 255 170 L145 170 C145 155 150 140 165 130 Z" fill="#374151"/>
+  <path d="M200 170 L200 395" stroke="#6b7280" stroke-width="4"/>
+  <rect x="150" y="300" width="40" height="52" rx="6" fill="#374151"/>
+  <rect x="210" y="300" width="40" height="52" rx="6" fill="#374151"/>
+  <path d="M182 178 L180 220 M218 178 L220 220" stroke="#f9fafb" stroke-width="4" stroke-linecap="round"/>
+  <path d="M120 300 L255 250 L285 285 L150 330 Z" fill="#9ca3af" opacity="0.85"/>
+</svg>

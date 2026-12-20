@@ -1,0 +1,108 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nepal_store}
+      POSTGRES_USER: ${POSTGRES_USER:-nepal_store}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-nepal_store} -d ${POSTGRES_DB:-nepal_store}']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - store
+
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: ['pnpm', '--filter', '@store/api', 'exec', 'tsx', 'scripts/migrate.ts']
+    restart: 'no'
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-nepal_store}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-nepal_store}
+      DB_DIR: /app/db
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - store
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-nepal_store}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-nepal_store}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      UPLOAD_DIR: /data/uploads
+      PUBLIC_MEDIA_BASE_URL: ${PUBLIC_MEDIA_BASE_URL:-/uploads}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      ENVIRONMENT: production
+      PORT: '8787'
+      ESEWA_MERCHANT_CODE: ${ESEWA_MERCHANT_CODE:-}
+      ESEWA_SECRET_KEY: ${ESEWA_SECRET_KEY:-}
+      ESEWA_BASE_URL: ${ESEWA_BASE_URL:-}
+      ESEWA_RETURN_URL: ${ESEWA_RETURN_URL:-}
+      KHALTI_SECRET_KEY: ${KHALTI_SECRET_KEY:-}
+      KHALTI_BASE_URL: ${KHALTI_BASE_URL:-}
+      KHALTI_RETURN_URL: ${KHALTI_RETURN_URL:-}
+      KHALTI_WEBSITE_URL: ${KHALTI_WEBSITE_URL:-}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    expose:
+      - '8787'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:8787/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    networks:
+      - store
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/storefront/Dockerfile
+      args:
+        VITE_API_BASE_URL: ''
+    restart: unless-stopped
+    ports:
+      - '${WEB_PORT:-8080}:80'
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1/ >/dev/null || exit 1']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - store
+
+volumes:
+  pgdata:
+  uploads:
+
+networks:
+  store:
+    driver: bridge

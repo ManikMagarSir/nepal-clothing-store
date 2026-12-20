@@ -1,0 +1,15 @@
+{
+  "name": "@store/sql-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "echo \"no build output\""
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "vitest": "^2.1.8"
+  }
+}

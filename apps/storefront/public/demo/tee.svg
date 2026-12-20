@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Classic Cotton Tee illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3efe8"/>
+      <stop offset="1" stop-color="#fbe4e7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <path d="M150 120 L105 145 L65 210 L112 238 L134 205 L134 390 L266 390 L266 205 L288 238 L335 210 L295 145 L250 120 C235 150 165 150 150 120 Z" fill="#1f2937"/>
+  <path d="M165 122 C180 148 220 148 235 122" fill="none" stroke="#9ca3af" stroke-width="5"/>
+  <circle cx="200" cy="275" r="34" fill="#a02345"/>
+  <path d="M186 275 l12 12 l20 -24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

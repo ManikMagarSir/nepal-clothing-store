@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Cotton Kurta illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf3f4"/>
+      <stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <path d="M165 115 L112 145 L88 225 L130 242 L142 205 L142 430 L258 430 L258 205 L270 242 L312 225 L288 145 L235 115 Z" fill="#312e81"/>
+  <path d="M176 115 L200 175 L224 115" fill="none" stroke="#c7d2fe" stroke-width="5"/>
+  <path d="M200 175 L200 400" stroke="#c7d2fe" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g fill="#fbbf24">
+    <circle cx="200" cy="210" r="4"/>
+    <circle cx="200" cy="250" r="4"/>
+    <circle cx="200" cy="290" r="4"/>
+    <circle cx="200" cy="330" r="4"/>
+    <circle cx="200" cy="370" r="4"/>
+  </g>
+  <path d="M142 380 L142 430 M258 380 L258 430" stroke="#4338ca" stroke-width="4"/>
+</svg>
