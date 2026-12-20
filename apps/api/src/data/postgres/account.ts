@@ -233,7 +233,9 @@ export function postgresAccountStore(
     },
 
     async listAllReviews(): Promise<Review[]> {
-      const row = await ctx.one<{ result: Review[] }>('select public.admin_list_reviews() as result');
+      const row = await ctx.one<{ result: Review[] }>(
+        'select public.admin_list_reviews() as result',
+      );
       return row?.result ?? [];
     },
 

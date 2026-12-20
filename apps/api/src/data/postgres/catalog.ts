@@ -381,9 +381,10 @@ export function postgresCatalogStore(
         'is_active',
       ]);
       if (!update) {
-        const existing = await ctx.one<VariantRow>('select * from public.product_variants where id = $1', [
-          id,
-        ]);
+        const existing = await ctx.one<VariantRow>(
+          'select * from public.product_variants where id = $1',
+          [id],
+        );
         if (!existing) throw notFoundError('Variant does not exist');
         return mapVariant(existing);
       }
@@ -396,7 +397,9 @@ export function postgresCatalogStore(
     },
 
     async deleteVariant(id: string): Promise<void> {
-      const row = await ctx.one('delete from public.product_variants where id = $1 returning id', [id]);
+      const row = await ctx.one('delete from public.product_variants where id = $1 returning id', [
+        id,
+      ]);
       if (!row) throw notFoundError('Variant does not exist');
     },
 
@@ -453,7 +456,10 @@ export function postgresCatalogStore(
         'sort_order',
       ]);
       if (!update) {
-        const existing = await ctx.one<CategoryRow>('select * from public.categories where id = $1', [id]);
+        const existing = await ctx.one<CategoryRow>(
+          'select * from public.categories where id = $1',
+          [id],
+        );
         if (!existing) throw notFoundError('Category does not exist');
         return mapCategory(existing);
       }

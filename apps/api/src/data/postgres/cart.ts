@@ -152,7 +152,11 @@ export function postgresCartStore(
       return found;
     },
 
-    async updateCartItem(userId: string, itemId: string, quantity: number): Promise<CartItem | null> {
+    async updateCartItem(
+      userId: string,
+      itemId: string,
+      quantity: number,
+    ): Promise<CartItem | null> {
       const item = await ctx.one<{ id: string; variant_id: string }>(
         `select ci.id, ci.variant_id from public.cart_items ci
          join public.carts c on c.id = ci.cart_id
@@ -167,7 +171,10 @@ export function postgresCartStore(
       if (quantity > variant.stock) {
         throw domainError('OUT_OF_STOCK', 'Not enough stock for the requested quantity.');
       }
-      await ctx.query('update public.cart_items set quantity = $1 where id = $2', [quantity, itemId]);
+      await ctx.query('update public.cart_items set quantity = $1 where id = $2', [
+        quantity,
+        itemId,
+      ]);
       const items = await getCart(userId);
       return items.find((entry) => entry.id === itemId) ?? null;
     },

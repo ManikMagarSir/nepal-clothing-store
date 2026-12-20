@@ -30,10 +30,7 @@ export function createPgContext(
   const base = mediaBaseUrl.replace(/\/$/, '');
   const pool = existingPool ?? new Pool({ connectionString: databaseUrl, max: 10 });
   const publicMediaUrl = (path: string): string =>
-    `${base}/${path
-      .split('/')
-      .map(encodeURIComponent)
-      .join('/')}`;
+    `${base}/${path.split('/').map(encodeURIComponent).join('/')}`;
 
   const decorate = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(decorate);
