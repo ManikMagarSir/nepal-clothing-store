@@ -23,7 +23,7 @@ jobs:
     name: Repeat checks before deploy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -39,6 +39,8 @@ jobs:
   deploy:
     name: Pull and rebuild Docker stack on VPS
     needs: verify
+    # Set repository variable VPS_DEPLOY_ENABLED=true once VPS secrets are configured.
+    if: ${{ vars.VPS_DEPLOY_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     environment: production
     steps:

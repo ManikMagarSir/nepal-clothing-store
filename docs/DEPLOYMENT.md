@@ -92,7 +92,7 @@ Migrations run automatically via `migrate` before the new API starts. **Always b
 ## CI/CD (GitHub Actions)
 
 - `.github/workflows/ci.yml` — on PRs and `main`: install from lockfile, `format:check`, `lint`, `typecheck`, `test` (shared + SQL/RLS via PGlite + API + storefront), `build` (API typecheck + Vite production build).
-- `.github/workflows/deploy.yml` — on push to `main` or manual dispatch, in a protected `production` GitHub Environment: repeats checks, then SSHes to the VPS and runs `git pull --ff-only`, `docker compose up -d --build`, and checks `/api/health` via the host `WEB_PORT`.
+- `.github/workflows/deploy.yml` — on push to `main` or manual dispatch, in a protected `production` GitHub Environment: repeats checks, then (only when repository variable `VPS_DEPLOY_ENABLED=true`) SSHes to the VPS and runs `git pull --ff-only`, `docker compose up -d --build`, and checks `/api/health` via the host `WEB_PORT`.
   - Required GitHub secrets: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (private key with access to the repo directory), `VPS_APP_DIR` (absolute path to the clone), optional `VPS_PORT` (default 22).
   - The VPS repo must have its own `.env` and git remote configured for `git pull`. Ensure `WEB_PORT` in `.env` is exported/readable in the SSH non-interactive shell or set default `8080`; if your port differs, export `WEB_PORT` in the VPS shell profile or adjust the smoke check.
   - Workflows were syntax/format checked locally; the SSH deploy has not run against a real VPS in this environment.
